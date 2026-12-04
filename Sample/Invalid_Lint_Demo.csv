@@ -1,0 +1,5 @@
+﻿COMMAND, "Invalid_Lint_Demo", "RESULT"
+; SeqAnalyzer の静的構文検証（Lint）動作確認用の意図的エラーサンプル
+,SEQUENCE, 010, Unknown_Command_XYZ, "arg1"
+,SEQUENCE, 020, Db_Open
+,SEQUENCE, 030, Exit

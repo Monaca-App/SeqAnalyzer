@@ -1,0 +1,10 @@
+﻿COMMAND, "Integrated_QC_Line", "RESULT"
+; DBAddIn と VisionAddIn を連携した正常シーケンスサンプル（品質ゲート合格）
+,SEQUENCE, 010, Db_Open, "Local_Factory_QC", "default"
+,SEQUENCE, 020, Cam_Open, "FILE:.\TestImages", "640x480", "Line1_Cam"
+,SEQUENCE, 030, Cam_Capture, "FRAME_1"
+,SEQUENCE, 040, Vis_CheckColor, "ROI_LED1", "GREEN", "15", "500"
+,SEQUENCE, 050, Db_InsertRow, "qc_inspections", "B5:E5", "B6:E6", "ON"
+,SEQUENCE, 060, Cam_Close
+,SEQUENCE, 070, Db_Close, "default"
+,SEQUENCE, 080, Exit
