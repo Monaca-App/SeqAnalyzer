@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .sec { font-size: 12px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-size: 11px; fill: #334155; }
+      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
+      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
+      .hud { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="880" height="500" fill="#eef2f6"/>
+  <rect x="16" y="14" width="848" height="472" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+
+  <!-- Title Bar -->
+  <path d="M24,14 H856 A8,8 0 0 1 864,22 V46 H16 V22 A8,8 0 0 1 24,14 Z" fill="#f1f5f9"/>
+  <line x1="16" y1="46" x2="864" y2="46" stroke="#cbd5e1"/>
+  <text x="32" y="34" class="f title">設定・出力オプション — SeqAnalyzer（多言語・分割出力・エクステンション探索）</text>
+  <text x="840" y="34" class="f lbl">✕</text>
+
+  <!-- Section 1: Output & i18n -->
+  <rect x="32" y="60" width="816" height="176" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="46" y="82" class="f sec">1. ドキュメント（.Md）出力形式 ＆ 多言語設定</text>
+  <line x1="32" y1="90" x2="848" y2="90" stroke="#e2e8f0"/>
+
+  <text x="46" y="114" class="f lbl">出力言語 (--lang)</text>
+  <rect x="180" y="99" width="220" height="24" rx="3" fill="#ffffff" stroke="#4f46e5"/>
+  <text x="188" y="115" class="f val">ja+en（日本語＋英語 併記） ▾</text>
+
+  <text x="424" y="114" class="f lbl">出力分割 (--split)</text>
+  <rect x="546" y="99" width="284" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="554" y="115" class="f val">per-file（INDEX.md ＋ ファイル別分割） ▾</text>
+
+  <text x="46" y="148" class="f lbl">自由コメント扱い</text>
+  <rect x="180" y="133" width="220" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="188" y="149" class="f val">② 現場対訳辞書 CSV (オフライン) ▾</text>
+
+  <text x="424" y="148" class="f lbl">対訳辞書 CSV</text>
+  <rect x="546" y="133" width="228" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="554" y="149" class="mono val">.\glossary_factory.csv</text>
+  <rect x="780" y="133" width="50" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="792" y="149" class="f lbl">参照</text>
+
+  <rect x="46" y="176" width="14" height="14" rx="2" fill="#4f46e5"/>
+  <text x="49" y="187" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="68" y="187" class="f val">Mermaid フローチャート（flowchart TD）およびファイル依存グラフを自動生成</text>
+
+  <rect x="46" y="204" width="14" height="14" rx="2" fill="#4f46e5"/>
+  <text x="49" y="215" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="68" y="215" class="f val">出力エンコーディングを UTF-8 with BOM / CRLF に自動統一（ドキュメント生成規定準拠）</text>
+
+  <!-- Section 2: Extension & License Preflight -->
+  <rect x="32" y="248" width="816" height="176" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="46" y="270" class="f sec">2. エクステンション DLL 探索 ＆ ライセンス検証ポリシー</text>
+  <line x1="32" y1="278" x2="848" y2="278" stroke="#e2e8f0"/>
+
+  <text x="46" y="302" class="f lbl">エクステンション探索先</text>
+  <rect x="180" y="287" width="594" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="188" y="303" class="mono val">C:\Program Files\MonacaApp\  (ISequenceGrammarProvider 動的ロード)</text>
+  <rect x="780" y="287" width="50" height="24" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="792" y="303" class="f lbl">参照</text>
+
+  <rect x="46" y="330" width="14" height="14" rx="2" fill="#4f46e5"/>
+  <text x="49" y="341" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="68" y="341" class="f val">コマンド毎の必要エクステンション DLL 導入有無を検証（未導入時は SEQ-E009 エラー）</text>
+
+  <rect x="46" y="358" width="14" height="14" rx="2" fill="#4f46e5"/>
+  <text x="49" y="369" class="f" style="font-size:10px;fill:#ffffff;">✓</text>
+  <text x="68" y="369" class="f val">導入済エクステンションの RSA-2048 ライセンス署名・有効期限・端末照合を同時検証</text>
+
+  <rect x="46" y="386" width="14" height="14" rx="2" fill="#ffffff" stroke="#64748b"/>
+  <text x="68" y="397" class="f val">本番厳格モード (--require-license)：ライセンス未配置・期限切れを Warning ではなく Error (SEQ-E010) 扱い</text>
+
+  <!-- Footer -->
+  <rect x="654" y="442" width="94" height="30" rx="4" fill="#4f46e5"/>
+  <text x="691" y="461" class="f hud">OK</text>
+  <rect x="758" y="442" width="94" height="30" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="776" y="461" class="f btn">キャンセル</text>
+</svg>
