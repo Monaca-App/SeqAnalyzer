@@ -1,198 +1,171 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
   <defs>
     <style>
-      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
-      .mono { font-family: Consolas, "Courier New", monospace; }
-      .title { font-size: 13px; font-weight: 600; fill: #0f172a; }
-      .sec { font-size: 11px; font-weight: 700; fill: #1e293b; }
-      .menu { font-size: 12px; fill: #334155; }
-      .btn { font-size: 11px; font-weight: 600; fill: #1e293b; }
-      .lbl { font-size: 11px; fill: #475569; }
-      .val { font-size: 11px; font-weight: 600; fill: #0f172a; }
-      .ok { font-size: 10px; font-weight: 700; fill: #15803d; }
-      .err { font-size: 10px; font-weight: 700; fill: #b91c1c; }
-      .warn { font-size: 10px; font-weight: 700; fill: #b45309; }
-      .hud { font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .ui { font-family: "Yu Gothic UI", "Meiryo UI", "Segoe UI", sans-serif; }
+      .mono { font-family: "Consolas", "Courier New", monospace; }
     </style>
-    <filter id="sh" x="-2%" y="-2%" width="104%" height="106%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
-    </filter>
   </defs>
 
-  <rect width="1000" height="600" fill="#eef2f6"/>
+  <!-- ウィンドウ外枠 -->
+  <rect x="2" y="2" width="1196" height="696" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
 
-  <!-- Main Window -->
-  <rect x="14" y="12" width="972" height="576" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+  <!-- タイトルバー -->
+  <rect x="2" y="2" width="1196" height="32" rx="8" fill="#1e293b"/>
+  <rect x="2" y="20" width="1196" height="14" fill="#1e293b"/>
+  <circle cx="20" cy="18" r="6" fill="#38bdf8"/>
+  <text x="34" y="22" class="ui" font-size="12.5" font-weight="bold" fill="#ffffff">Monaca SeqAnalyzer - Sample_Inspection.csv *</text>
+  <text x="1152" y="22" class="ui" font-size="13" fill="#cbd5e1">─  □  ✕</text>
 
-  <!-- Title Bar -->
-  <path d="M22,12 H978 A8,8 0 0 1 986,20 V44 H14 V20 A8,8 0 0 1 22,12 Z" fill="#f1f5f9"/>
-  <line x1="14" y1="44" x2="986" y2="44" stroke="#cbd5e1"/>
-  <rect x="24" y="20" width="16" height="16" rx="3" fill="#4f46e5"/>
-  <text x="28" y="32" class="mono" style="font-size:11px;font-weight:700;fill:#ffffff;">S</text>
-  <text x="48" y="32" class="f title">Monaca SeqAnalyzer — シーケンス構文検証 ＆ 多言語仕様書 (.Md) 自動生成ツール</text>
-  <text x="920" y="32" class="f menu">—</text>
-  <rect x="940" y="22" width="10" height="10" fill="none" stroke="#475569" stroke-width="1.2"/>
-  <text x="964" y="32" class="f menu">✕</text>
+  <!-- メニューバー -->
+  <rect x="3" y="34" width="1194" height="26" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="16" y="51" class="ui" font-size="12" fill="#0f172a">ファイル(F)    編集(E)    解析(A)    設定(S)    ヘルプ(H)</text>
 
-  <!-- Menu Bar + ToolStrip (Monaca Term 統一 32x32 立体アイコン専用 + 共通「設定(S)」) -->
-  <rect x="15" y="45" width="970" height="17" fill="#ffffff"/>
-  <line x1="14" y1="62" x2="986" y2="62" stroke="#e2e8f0"/>
-  <text x="26" y="57" class="f" style="font-size:10.5px;fill:#334155;">ファイル(F)</text>
-  <text x="90" y="57" class="f" style="font-size:10.5px;fill:#334155;">解析(A)</text>
-  <text x="140" y="57" class="f" style="font-size:10.5px;fill:#334155;">設定(S)</text>
-  <text x="190" y="57" class="f" style="font-size:10.5px;fill:#334155;">ヘルプ(H)</text>
-  <text x="710" y="57" class="f" style="font-size:9.5px;fill:#64748b;">設定(S) ➔ 共通設定(言語切替) / 設定エラー履歴</text>
+  <!-- ツールバー -->
+  <rect x="3" y="60" width="1194" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <g transform="translate(12, 66)">
+    <rect x="0" y="0" width="54" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="27" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">新規</text>
+    <rect x="60" y="0" width="54" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="87" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">開く</text>
+    <rect x="120" y="0" width="54" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="147" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">保存</text>
+    <rect x="186" y="0" width="76" height="26" rx="4" fill="#dcfce7" stroke="#86efac"/>
+    <text x="224" y="17" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#166534">▶ ドライラン</text>
+    <rect x="268" y="0" width="92" height="26" rx="4" fill="#e0e7ff" stroke="#818cf8"/>
+    <text x="314" y="17" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#3730a3">AI 自動生成</text>
+    <text x="380" y="17" class="ui" font-size="11" fill="#475569">言語:</text>
+    <rect x="412" y="2" width="60" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="442" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">ja+en ▾</text>
+    <text x="484" y="17" class="ui" font-size="11" fill="#475569">分割:</text>
+    <rect x="516" y="2" width="68" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="550" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">per-file ▾</text>
+    <rect x="598" y="0" width="88" height="26" rx="4" fill="#15803d"/>
+    <text x="642" y="17" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#ffffff">.Md 出力</text>
+    <rect x="692" y="0" width="88" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="736" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">プリフライト</text>
+  </g>
 
-  <rect x="15" y="63" width="970" height="24" fill="#f8fafc"/>
-  <line x1="14" y1="87" x2="986" y2="87" stroke="#cbd5e1"/>
-  <!-- 32×32 立体アイコン専用ボタン群（ホバーでツールポップアップ） -->
-  <!-- ファイルを開く / フォルダを開く / サンプル読込 -->
-  <rect x="22" y="65" width="20" height="20" rx="4" fill="#fef9c3" stroke="#ca8a04"/>
-  <path d="M26,71 H31 L33,73 H38 V80 H26 Z" fill="#facc15" stroke="#a16207" stroke-width="1.1"/>
-  <rect x="46" y="65" width="20" height="20" rx="4" fill="#fef3c7" stroke="#d97706"/>
-  <path d="M50,71 H55 L57,73 H62 V80 H50 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.1"/>
-  <rect x="70" y="65" width="20" height="20" rx="4" fill="#eef2ff" stroke="#4f46e5"/>
-  <rect x="75" y="70" width="10" height="10" rx="1.5" fill="#c7d2fe" stroke="#4338ca" stroke-width="1.2"/>
-  <line x1="96" y1="67" x2="96" y2="83" stroke="#cbd5e1"/>
-  <!-- 出力言語 / 分割コンボ -->
-  <text x="104" y="79" class="f" style="font-size:10px;fill:#475569;">言語:</text>
-  <rect x="132" y="66" width="66" height="18" rx="3" fill="#ffffff" stroke="#4f46e5"/>
-  <text x="139" y="79" class="mono" style="font-size:10px;font-weight:600;fill:#0f172a;">ja+en ▾</text>
-  <text x="204" y="79" class="f" style="font-size:10px;fill:#475569;">分割:</text>
-  <rect x="232" y="66" width="70" height="18" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="238" y="79" class="mono" style="font-size:10px;fill:#0f172a;">per-file ▾</text>
-  <line x1="308" y1="67" x2="308" y2="83" stroke="#cbd5e1"/>
-  <!-- コピー / .Md 仕様書出力 / 環境プリフライト -->
-  <rect x="314" y="65" width="20" height="20" rx="4" fill="#f1f5f9" stroke="#64748b"/>
-  <rect x="319" y="70" width="10" height="10" rx="1.2" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
-  <rect x="338" y="65" width="20" height="20" rx="4" fill="#dcfce7" stroke="#16a34a"/>
-  <path d="M348,80 V70 M344,74 L348,70 L352,74" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linecap="round"/>
-  <rect x="362" y="65" width="20" height="20" rx="4" fill="#eef2ff" stroke="#6366f1"/>
-  <path d="M367,75 L370.5,78.5 L377,71.5" fill="none" stroke="#16a34a" stroke-width="1.7" stroke-linecap="round"/>
-  <!-- ツールポップアップ注記 -->
-  <rect x="394" y="66" width="276" height="18" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="402" y="79" class="f" style="font-size:10px;fill:#92400e;">32×32 立体アイコン専用（ホバーでポップアップ）</text>
-  <rect x="854" y="65" width="122" height="20" rx="3" fill="#ecfdf5" stroke="#10b981"/>
-  <text x="864" y="79" class="f" style="font-size:10px;font-weight:600;fill:#047857;">完全オフライン動作</text>
+  <!-- ===== 左ペイン (ファイル・コマンドパレット + プリフライト) ===== -->
+  <rect x="10" y="106" width="248" height="360" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <!-- タブ -->
+  <rect x="10" y="106" width="110" height="26" fill="#2563eb" rx="4"/>
+  <text x="65" y="123" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#ffffff">ファイル・構造</text>
+  <rect x="122" y="106" width="136" height="26" fill="#e2e8f0" rx="4"/>
+  <text x="190" y="123" text-anchor="middle" class="ui" font-size="11" fill="#334155">コマンドパレット</text>
 
-  <!-- Left Pane: File Tree & Required Licenses -->
-  <rect x="22" y="95" width="234" height="456" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="34" y="116" class="f sec">1. 入力ファイル（D&amp;D 対応）</text>
-  <line x1="22" y1="124" x2="256" y2="124" stroke="#e2e8f0"/>
+  <text x="20" y="154" class="ui" font-size="11.5" font-weight="bold" fill="#0f172a">⚠ Sample_Inspection.csv (E:1/W:0)</text>
+  <text x="34" y="176" class="ui" font-size="11" fill="#334155">└ ⚙ COMMAND: MAIN_CHECK (5 steps)</text>
+  <text x="20" y="202" class="ui" font-size="11.5" fill="#166534">✅ 01_Init_Power.csv (E:0/W:0)</text>
+  <text x="34" y="224" class="ui" font-size="11" fill="#334155">└ ⚙ COMMAND: INIT_PWR (3 steps)</text>
+  <text x="20" y="250" class="ui" font-size="11.5" fill="#166534">✅ 02_DB_Log.csv (E:0/W:0)</text>
 
-  <!-- Drop Zone Hint -->
-  <rect x="32" y="132" width="214" height="36" rx="4" fill="#eef2ff" stroke="#818cf8" stroke-dasharray="4,2"/>
-  <text x="40" y="154" class="f" style="font-size:10px;font-weight:600;fill:#4338ca;">CSV / TSV / .xml (キャッシュ) をドロップ</text>
+  <!-- 左下: プリフライト -->
+  <rect x="10" y="474" width="248" height="190" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="10" y="474" width="248" height="24" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="20" y="490" class="ui" font-size="11" font-weight="bold" fill="#0f172a">必要アドイン ＆ ライセンスプリフライト</text>
+  <rect x="16" y="504" width="236" height="22" fill="#e2e8f0"/>
+  <text x="22" y="519" class="ui" font-size="10.5" font-weight="bold" fill="#334155">Extension            DLL      License</text>
+  <rect x="16" y="528" width="236" height="22" fill="#dcfce7"/>
+  <text x="22" y="543" class="mono" font-size="10.5" fill="#0f172a">Core                 導入済   NotRequired</text>
+  <rect x="16" y="552" width="236" height="22" fill="#dcfce7"/>
+  <text x="22" y="567" class="mono" font-size="10.5" fill="#0f172a">DBAddIn              導入済   Valid</text>
+  <rect x="16" y="576" width="236" height="22" fill="#fef9c3"/>
+  <text x="22" y="591" class="mono" font-size="10.5" fill="#0f172a">GpibAddIn            導入済   Trial</text>
 
-  <!-- File List -->
-  <rect x="32" y="178" width="214" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="40" y="194" class="mono val">BoardA_Cache.xml</text>
-  <rect x="192" y="184" width="46" height="16" rx="3" fill="#dcfce7"/>
-  <text x="200" y="196" class="f ok">OK (0)</text>
-  <text x="40" y="207" class="f lbl">32 ステップ / 3 分岐</text>
+  <!-- ===== 中央ペイン (生CSV ⇔ 構造化編集 + 診断 / ドライラン) ===== -->
+  <rect x="266" y="106" width="510" height="360" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="266" y="106" width="120" height="26" fill="#2563eb" rx="4"/>
+  <text x="326" y="123" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#ffffff">生 CSV 編集</text>
+  <rect x="388" y="106" width="175" height="26" fill="#e2e8f0" rx="4"/>
+  <text x="475" y="123" text-anchor="middle" class="ui" font-size="11" fill="#334155">構造化編集 (SEQUENCE 表)</text>
 
-  <rect x="32" y="218" width="214" height="38" rx="4" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
-  <text x="40" y="234" class="mono val" style="fill:#991b1b;">Power_Test.csv</text>
-  <rect x="176" y="224" width="62" height="16" rx="3" fill="#fee2e2"/>
-  <text x="182" y="236" class="f err">ERR:1 W:1</text>
-  <text x="40" y="249" class="f lbl">18 ステップ / Shift-JIS</text>
+  <text x="278" y="154" class="mono" font-size="11.5" fill="#64748b">1  TITLE, "QC Inspection Sample"</text>
+  <text x="278" y="174" class="mono" font-size="11.5" fill="#1e40af">2  COMMAND, "MAIN_CHECK"</text>
+  <text x="278" y="194" class="mono" font-size="11.5" fill="#0f766e">3  ,PARAM, "PART_NO"</text>
+  <text x="278" y="214" class="mono" font-size="11.5" fill="#0f172a">4  ,SEQUENCE, 010, Param_Set, "PART_NO", "LOT-2026"</text>
+  <rect x="272" y="220" width="498" height="22" fill="#fecaca"/>
+  <text x="278" y="235" class="mono" font-size="11.5" font-weight="bold" fill="#991b1b">5  ,SEQUENCE, 020, Db_Opne, "Local_Sample"</text>
+  <text x="278" y="256" class="mono" font-size="11.5" fill="#0f172a">6  ,SEQUENCE, 030, Db_InsertRow, "qc_inspections", "B5:H5", "B6:H6"</text>
+  <text x="278" y="276" class="mono" font-size="11.5" fill="#0f172a">7  ,SEQUENCE, 040, Db_Close</text>
+  <text x="278" y="296" class="mono" font-size="11.5" fill="#0f172a">8  ,SEQUENCE, 050, Exit</text>
+  <!-- インテリセンスポップアップ例 -->
+  <rect x="400" y="308" width="230" height="84" rx="4" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <rect x="402" y="310" width="226" height="20" fill="#dbeafe"/>
+  <text x="408" y="324" class="mono" font-size="10.5" font-weight="bold" fill="#1e3a8a">[DBAddIn] Db_Open - DB 接続を開く</text>
+  <text x="408" y="344" class="mono" font-size="10.5" fill="#334155">[DBAddIn] Db_Close - DB 接続を閉じる</text>
+  <text x="408" y="364" class="mono" font-size="10.5" fill="#334155">[DBAddIn] Db_NativeSql - 拡張直接SQL</text>
+  <text x="408" y="384" class="ui" font-size="9.5" fill="#64748b">Ctrl+Space インテリセンス補完</text>
 
-  <rect x="32" y="262" width="214" height="34" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="40" y="278" class="mono val">PLC_Line1.tsv</text>
-  <rect x="192" y="268" width="46" height="16" rx="3" fill="#dcfce7"/>
-  <text x="200" y="280" class="f ok">OK (0)</text>
-  <text x="40" y="291" class="f lbl">24 ステップ / UTF-8</text>
+  <!-- 中央下: 診断一覧 / ドライランログ -->
+  <rect x="266" y="474" width="510" height="190" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="266" y="474" width="150" height="24" fill="#2563eb" rx="4"/>
+  <text x="341" y="490" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#ffffff">構文チェック診断一覧</text>
+  <rect x="418" y="474" width="170" height="24" fill="#e2e8f0" rx="4"/>
+  <text x="503" y="490" text-anchor="middle" class="ui" font-size="11" fill="#334155">ドライラン実行ログ・変数</text>
+  <rect x="612" y="476" width="156" height="20" rx="3" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="690" y="490" text-anchor="middle" class="ui" font-size="10.5" font-weight="bold" fill="#92400e">ワンクリック修正 (Db_Open)</text>
 
-  <!-- Required Licenses Box -->
-  <line x1="22" y1="388" x2="256" y2="388" stroke="#cbd5e1"/>
-  <text x="34" y="408" class="f sec">必要アドイン・ライセンス自動判定</text>
-  <rect x="32" y="418" width="128" height="22" rx="4" fill="#dbeafe" stroke="#60a5fa"/>
-  <text x="40" y="433" class="mono" style="font-size:10px;font-weight:700;fill:#1d4ed8;">TermAddIn_LxiRaw</text>
-  <rect x="32" y="446" width="144" height="22" rx="4" fill="#ccfbf1" stroke="#2dd4bf"/>
-  <text x="40" y="461" class="mono" style="font-size:10px;font-weight:700;fill:#0f766e;">DBAddIn_PostgreSQL</text>
-  <rect x="32" y="474" width="136" height="22" rx="4" fill="#ede9fe" stroke="#a78bfa"/>
-  <text x="40" y="489" class="mono" style="font-size:10px;font-weight:700;fill:#6d28d9;">VisionAddIn_Color</text>
-  <text x="34" y="518" class="f lbl">※ カタログ 184 コマンドと自動照合</text>
+  <rect x="272" y="504" width="498" height="22" fill="#e2e8f0"/>
+  <text x="278" y="519" class="ui" font-size="10.5" font-weight="bold" fill="#334155">重大度   コード     行    メッセージ</text>
+  <rect x="272" y="528" width="498" height="24" fill="#fee2e2"/>
+  <text x="278" y="544" class="mono" font-size="10.5" fill="#991b1b">Error    SEQ-E001   5    未定義コマンド: Db_Opne (候補: Db_Open)</text>
+  <rect x="272" y="554" width="498" height="24" fill="#f8fafc"/>
+  <text x="278" y="570" class="mono" font-size="10.5" fill="#334155">Info     SEQ-I001   1    必要エクステンション 3 件を検証しました</text>
 
-  <!-- Center Pane: Source View + Lint Errors -->
-  <rect x="266" y="95" width="350" height="456" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="278" y="116" class="f sec">2. シーケンスソース ＆ 構文チェック（Power_Test.csv）</text>
-  <line x1="266" y1="124" x2="616" y2="124" stroke="#e2e8f0"/>
+  <!-- ===== 右ペイン (Markdown / SVG / 引数インスペクタ / ★AI チャット選択状態) ===== -->
+  <rect x="784" y="106" width="406" height="558" rx="4" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+  <!-- タブバー -->
+  <rect x="784" y="106" width="84" height="26" fill="#e2e8f0" rx="4"/>
+  <text x="826" y="123" text-anchor="middle" class="ui" font-size="10.5" fill="#334155">Markdown</text>
+  <rect x="870" y="106" width="96" height="26" fill="#e2e8f0" rx="4"/>
+  <text x="918" y="123" text-anchor="middle" class="ui" font-size="10.5" fill="#334155">フロー図(SVG)</text>
+  <rect x="968" y="106" width="110" height="26" fill="#e2e8f0" rx="4"/>
+  <text x="1023" y="123" text-anchor="middle" class="ui" font-size="10.5" fill="#334155">引数インスペクタ</text>
+  <rect x="1080" y="106" width="110" height="26" fill="#2563eb" rx="4"/>
+  <text x="1135" y="123" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#ffffff">AI チャット</text>
 
-  <!-- Source Lines -->
-  <rect x="274" y="132" width="334" height="202" rx="4" fill="#0f172a"/>
-  <text x="284" y="152" class="mono" style="font-size:10.5px;fill:#94a3b8;">01 | TITLE, 電源自動試験シーケンス</text>
-  <text x="284" y="170" class="mono" style="font-size:10.5px;fill:#e2e8f0;">02 | 100, LxiRaw_Open, 192.168.1.10, 5025</text>
-  <text x="284" y="188" class="mono" style="font-size:10.5px;fill:#e2e8f0;">03 | 200, LxiRaw_Send, OUTP ON</text>
-  <!-- Highlighted Error Line -->
-  <rect x="276" y="196" width="330" height="20" fill="#7f1d1d"/>
-  <text x="284" y="210" class="mono" style="font-size:10.5px;font-weight:700;fill:#fecaca;">04 | 500, LxiRaw_Qury, MEAS:VOLT?   ◀ ERR</text>
-  <text x="284" y="228" class="mono" style="font-size:10.5px;fill:#e2e8f0;">05 |   0, Judge, $0, &gt;=, 12.0, :PASS</text>
-  <text x="284" y="246" class="mono" style="font-size:10.5px;fill:#e2e8f0;">06 |   0, :PASS</text>
-  <text x="284" y="264" class="mono" style="font-size:10.5px;fill:#e2e8f0;">07 |   0, Db_InsertRow, qc_res, B4:G4, B5:G5</text>
-  <!-- Warning Line -->
-  <rect x="276" y="272" width="330" height="20" fill="#78350f"/>
-  <text x="284" y="286" class="mono" style="font-size:10.5px;fill:#fde68a;">08 | (EOF) LxiRaw_Close 未検出        ◀ WARN</text>
+  <!-- AI チャット上段バー -->
+  <rect x="786" y="134" width="402" height="32" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="792" y="139" width="142" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="800" y="154" class="ui" font-size="10.5" fill="#0f172a">自動 (LLM/オフライン) ▾</text>
+  <rect x="940" y="139" width="174" height="22" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="1027" y="154" text-anchor="middle" class="ui" font-size="10.5" font-weight="bold" fill="#166534">提案 CSV をエディタへ適用</text>
+  <rect x="1120" y="139" width="60" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="1150" y="154" text-anchor="middle" class="ui" font-size="10.5" fill="#334155">クリア</text>
 
-  <!-- Lint Diagnostic List -->
-  <text x="278" y="354" class="f sec">診断結果一覧（クリックで該当行へジャンプ）</text>
-  <rect x="274" y="362" width="334" height="82" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="284" y="380" class="f err">[SEQ-E001] 行4: 未定義コマンド 'LxiRaw_Qury'</text>
-  <text x="284" y="398" class="f val">修正候補: LxiRaw_Query (類似度 92%)</text>
-  <text x="284" y="416" class="f lbl">説明: SCPI クエリ送信および応答受信 (Param1: コマンド)</text>
-  <rect x="498" y="420" width="102" height="18" rx="3" fill="#dc2626"/>
-  <text x="510" y="433" class="f" style="font-size:10px;font-weight:700;fill:#ffffff;">ワンクリック置換</text>
+  <!-- AI チャット履歴 -->
+  <text x="796" y="186" class="ui" font-size="10.5" font-weight="bold" fill="#1e40af">[22:30:01] AI</text>
+  <rect x="796" y="192" width="380" height="44" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="804" y="209" class="ui" font-size="10.5" fill="#1e293b">開いているシーケンスの要約・エラー修正・コマンド質問を</text>
+  <text x="804" y="226" class="ui" font-size="10.5" fill="#1e293b">対話で支援します（ローカル LLM / オフライン両対応）。</text>
 
-  <rect x="274" y="452" width="334" height="58" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="284" y="470" class="f warn">[SEQ-W004] 行2: リソース開閉ペア漏れ</text>
-  <text x="284" y="488" class="f lbl">LxiRaw_Open に対応する LxiRaw_Close が終端に見つかりません。</text>
-  <text x="284" y="502" class="f lbl">推奨: 終了ステップへ LxiRaw_Close を追加してください。</text>
+  <text x="796" y="256" class="ui" font-size="10.5" font-weight="bold" fill="#0f172a">[22:30:14] あなた</text>
+  <rect x="796" y="262" width="260" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="804" y="280" class="ui" font-size="10.5" fill="#0f172a">エラーの原因と修正案を教えて</text>
 
-  <!-- Right Pane: Live Markdown & Mermaid Preview -->
-  <rect x="626" y="95" width="350" height="456" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="638" y="116" class="f sec">3. 仕様書 (.Md) ライブプレビュー [日英併記]</text>
-  <line x1="626" y1="124" x2="976" y2="124" stroke="#e2e8f0"/>
+  <text x="796" y="310" class="ui" font-size="10.5" font-weight="bold" fill="#1e40af">[22:30:14] AI [OfflineAssistant]</text>
+  <rect x="796" y="316" width="380" height="122" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="804" y="334" class="ui" font-size="10.5" font-weight="bold" fill="#0f172a">■ 診断サマリー: Error 1 件 / Warning 0 件</text>
+  <text x="804" y="352" class="mono" font-size="10" fill="#991b1b">- [SEQ-E001] 行 5: 未定義コマンド Db_Opne</text>
+  <text x="804" y="370" class="ui" font-size="10.5" fill="#1e293b">自動修正案（Db_Opne ➔ Db_Open）を作成しました。</text>
+  <text x="804" y="388" class="ui" font-size="10.5" fill="#1e293b">上の「提案 CSV をエディタへ適用」ボタンで即座に</text>
+  <text x="804" y="406" class="ui" font-size="10.5" fill="#1e293b">エディタへ反映できます（Ctrl+Z で元に戻せます）。</text>
+  <text x="804" y="426" class="ui" font-size="9.5" fill="#475569">参照知識: knowledge_store.mkb (83 件学習済)</text>
 
-  <!-- Preview Card -->
-  <rect x="636" y="132" width="330" height="364" rx="4" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="648" y="154" class="f" style="font-size:13px;font-weight:700;fill:#0f172a;"># 電源自動試験シーケンス / Power Test</text>
-  <text x="648" y="172" class="f lbl">自動生成: SeqAnalyzer  |  品質判定: 要修正 (ERR:1)</text>
-  <line x1="648" y1="180" x2="954" y2="180" stroke="#cbd5e1"/>
+  <!-- クイック質問ボタン + 入力欄 -->
+  <rect x="786" y="566" width="402" height="96" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="794" y="572" width="112" height="22" rx="11" fill="#e0e7ff" stroke="#818cf8"/>
+  <text x="850" y="587" text-anchor="middle" class="ui" font-size="10" fill="#3730a3">この手順を要約</text>
+  <rect x="912" y="572" width="128" height="22" rx="11" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="976" y="587" text-anchor="middle" class="ui" font-size="10" fill="#92400e">エラー原因と修正案</text>
 
-  <!-- Mini Mermaid Flowchart Preview -->
-  <text x="648" y="198" class="f sec">## 処理フロー図 (Mermaid 自動生成)</text>
-  <rect x="648" y="206" width="306" height="122" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="742" y="216" width="118" height="22" rx="4" fill="#dbeafe" stroke="#3b82f6"/>
-  <text x="756" y="231" class="f" style="font-size:10px;font-weight:600;fill:#1d4ed8;">LxiRaw_Open / ON</text>
-  <line x1="801" y1="238" x2="801" y2="252" stroke="#64748b" stroke-width="1.5"/>
-  <polygon points="801,252 848,270 801,288 754,270" fill="#fef3c7" stroke="#f59e0b"/>
-  <text x="774" y="274" class="f" style="font-size:9.5px;font-weight:700;fill:#92400e;">$0 &gt;= 12.0?</text>
-  <line x1="801" y1="288" x2="801" y2="300" stroke="#16a34a" stroke-width="1.5"/>
-  <rect x="738" y="300" width="126" height="20" rx="4" fill="#dcfce7" stroke="#22c55e"/>
-  <text x="754" y="314" class="f ok">:PASS ➔ Db_InsertRow</text>
+  <rect x="794" y="600" width="318" height="52" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="802" y="620" class="ui" font-size="10.5" fill="#94a3b8">質問や修正指示を入力 (Enter で送信 / Shift+Enter で改行)...</text>
+  <rect x="1118" y="600" width="62" height="52" rx="4" fill="#2563eb"/>
+  <text x="1149" y="630" text-anchor="middle" class="ui" font-size="11.5" font-weight="bold" fill="#ffffff">送信</text>
 
-  <!-- Mini Step Table Preview -->
-  <text x="648" y="346" class="f sec">## ステップ詳細手順 / Step Details</text>
-  <rect x="648" y="354" width="306" height="20" fill="#e2e8f0"/>
-  <text x="654" y="368" class="f" style="font-size:9.5px;font-weight:700;fill:#1e293b;">行 | コマンド | 引数の意味 (日/英自動付与)</text>
-  <rect x="648" y="374" width="306" height="22" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="654" y="389" class="mono" style="font-size:9.5px;fill:#0f172a;">02 | LxiRaw_Open | IP接続 / Connect TCP</text>
-  <rect x="648" y="396" width="306" height="22" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="654" y="411" class="mono" style="font-size:9.5px;fill:#0f172a;">03 | LxiRaw_Send | 出力ON / Output ON</text>
-  <rect x="648" y="418" width="306" height="22" fill="#ffffff" stroke="#e2e8f0"/>
-  <text x="654" y="433" class="mono" style="font-size:9.5px;fill:#0f172a;">05 | Judge       | 電圧合否 / Volt Check</text>
-  <rect x="648" y="440" width="306" height="22" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="654" y="455" class="mono" style="font-size:9.5px;fill:#0f172a;">07 | Db_InsertRow| 実績登録 / Insert DB</text>
-
-  <!-- Save / Copy Buttons -->
-  <rect x="636" y="506" width="160" height="32" rx="4" fill="#4f46e5"/>
-  <text x="656" y="526" class="f hud">💾 仕様書 (.Md) 保存</text>
-  <rect x="806" y="506" width="160" height="32" rx="4" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="826" y="526" class="f btn">📋 クリップボードコピー</text>
-
-  <!-- Status Bar -->
-  <path d="M14,558 H986 V580 A8,8 0 0 1 978,588 H22 A8,8 0 0 1 14,580 Z" fill="#f1f5f9"/>
-  <line x1="14" y1="558" x2="986" y2="558" stroke="#cbd5e1"/>
-  <text x="26" y="577" class="f lbl">解析済: 3 ファイル (合格 2 / 要修正 1)  |  スキーマ: commands-catalog.json (184 コマンド)  |  CLI / GUI デュアル対応</text>
+  <!-- ステータスバー -->
+  <rect x="3" y="670" width="1194" height="26" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text x="14" y="687" class="ui" font-size="11" fill="#0f172a">ファイル: 3  |  Error: 1 / Warning: 0  |  Ln 5, Col 24</text>
+  <text x="960" y="687" class="ui" font-size="11" fill="#334155">Monaca SeqAnalyzer (Offline Ready)</text>
 </svg>

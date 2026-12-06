@@ -1,6 +1,6 @@
 ﻿<img src="images/Monaca_store.png" align="right" width="130" alt="Monaca Mascot" />
 
-# SeqAnalyzer - シーケンス解析＆多言語仕様書自動生成ツール
+# SeqAnalyzer - シーケンス解析・マクロスクリプト編集・多言語仕様書＆AI 支援ツール
 
 👉 [← Monaca アプリ工房（トップ）に戻る](https://github.com/Monaca-App/store)
 
@@ -14,7 +14,7 @@
 
 ## 📖 概要
 
-**SeqAnalyzer** は、「Monacaアプリ工房」シリーズ（[GpibAddIn](https://github.com/Monaca-App/GpibAddIn) ・ [TermAddIn](https://github.com/Monaca-App/TermAddIn) ・ [VisionAddIn](https://github.com/Monaca-App/VisionAddIn) ・ [DBAddIn](https://github.com/Monaca-App/DBAddIn)）で利用する計測・制御シーケンスファイル（CSV / TSV）およびシーケンスキャッシュファイル（`.xml`）を対象に、 **実機へ接続・実行する前に構文ミス・ラベル不整合・リソース解放漏れ・必要エクステンション／ライセンス不足を 100% 静的検出** し、さらに **社内承認・海外拠点展開・顧客納品にそのまま使える多言語仕様書（Markdown `.Md` ＋ Mermaid フローチャート）を完全オフラインで自動生成** する公式開発支援コンパニオンツールです。
+**SeqAnalyzer** は、「Monacaアプリ工房」シリーズ（[GpibAddIn](https://github.com/Monaca-App/GpibAddIn) ・ [TermAddIn](https://github.com/Monaca-App/TermAddIn) ・ [VisionAddIn](https://github.com/Monaca-App/VisionAddIn) ・ [DBAddIn](https://github.com/Monaca-App/DBAddIn)）で利用するマクロスクリプト（CSV / TSV / キャッシュ `.xml`）を対象に、 **非破壊ラウンドトリップ編集（生 CSV ⇔ 構造化表）・静的構文チェック（Lint）＆ 環境プリフライト・多言語仕様書（`.Md`）＆ オフライン SVG フロー図プレビュー・ドライラン実行・スタンドアローン AI 生成＆対話型チャット（AES-256＋HMAC-SHA256 暗号化知識ベース `.mkb`）** を完全オフラインで完結させる公式開発支援ワークベンチです。
 
 引数なしの標準起動では直感的な **3 ペイン GUI ツール** として、引数指定実行では CI・バッチ一括検証に最適な **ヘッドレス CLI ツール** として動作するデュアル構成を採用しています。
 
@@ -67,6 +67,15 @@ flowchart TD
 * **出力分割モード選択（`--split`）**: 顧客提出・PDF 化向けの **統合 1 ファイル（`none`）** と、全体目次＆依存グラフ付き **`INDEX.md` ＋ファイル別分割リンク（`per-file`）** をワンクリックで切り替えられます。
 * **2 層多言語・バイリンガル出力**: 見出し・コマンド説明・引数定義・Lint メッセージは内蔵辞書で完全オフライン多言語化（`ja` / `en` / `zh-CN` / `ko` / `de` および日英併記 `ja+en`）。自由コメントも原文保持・現場対訳辞書 CSV（`glossary.csv`）・任意外部翻訳連携の 3 段階から選択できます。
 
+### 4. マクロスクリプト統合編集・オフライン SVG フロー図・ドライラン実行
+* **双方向リアルタイム同期編集**: 生 CSV 編集（`Ctrl+Space` インテリセンス・350ms デバウンス再解析）と構造化表（`COMMAND` / `,PARAM` / `,SEQUENCE`）を非破壊で同期し、Shift-JIS + CRLF 安全保存（`.bak` 自動バックアップ・共通 Undo/Redo）に対応します。
+* **完全オフライン SVG プレビュー＆ドライラン（`F5`）**: 外部ネットワーク不要でフロー図 SVG をライブ描画・保存でき、実機なしで変数展開・制御フローをステップ実行トレースおよびエミュレータ連携起動（`TermEmulator` / `DbEmulator` / `VisionEmulator`）を行えます。
+
+### 5. スタンドアローン AI 生成・対話型チャット・暗号化自己学習（`.mkb`）
+* **2 段階 AI 自動生成 ＆ Lint 自己修復**: ローカル PDF/テキストからの軽量 RAG により `*_prompt.md` ＋ `*.csv` を自動生成し、Lint エラーを自己修復（ローカル LLM 未起動時はオフラインテンプレート合成へ自動フォールバック）。
+* **暗号化知識ベース ＆ 2 台分離運用**: `<Desktop>\Monaca\AIKnowledge\knowledge_store.mkb` へ AES-256-CBC ＋ HMAC-SHA256 で改ざん防止保存。社内オンライン PC で学習した `.mkb` をオフライン現場 PC へコピーするだけでそのまま稼働します。
+* **右ペイン対話型 AI チャット**: 開いているシーケンスの要約・エラー修正案のワンクリック適用・コマンド＆知識検索を対話的に支援します。
+
 ---
 
 ## 🖥️ GUI 画面の構成と操作方法
@@ -87,6 +96,10 @@ flowchart TD
 
 ![設定および出力オプションダイアログイメージ](./Manual/images/seq_analyzer_settings.svg)
 
+### 4. スタンドアローン AI サンプル自動生成・知識管理ダイアログ
+
+![スタンドアローン AI サンプル自動生成・知識管理ダイアログイメージ](./Manual/images/seq_analyzer_ai_generate.svg)
+
 ---
 
 ## ⌨️ コマンドライン（CLI）モード
@@ -104,6 +117,10 @@ flowchart TD
 | `--lang <codes>` | 出力言語指定（`ja`, `en`, `ja+en`, `zh-CN`, `ko`, `de`） | `--lang ja+en` |
 | `--glossary <csv>` | 現場対訳辞書 CSV 指定（オフラインコメント置換） | `--glossary .\glossary.csv` |
 | `--format <fmt>` | 診断レポート形式（`text` / `json` / `sarif`） | `--format sarif` |
+| `generate` | 機器マニュアル・指示から `*_prompt.md` ＋ `*.csv` をスタンドアローン AI 自動生成 | `SeqAnalyzer.exe generate --device "Yoko_G200" --domain GPIB --manual ".\IMGS210.pdf" -o .\Out` |
+| `knowledge` | 暗号化知識ベース（`.mkb` / `.xml`）のインポート＆マージ・公開パック出力・サンプル一括構築 | `SeqAnalyzer.exe knowledge export .\knowledge_store.mkb` |
+| `--open <path>` | GUI 編集モードで指定ファイル・指定行を直接開く（他アプリ連携用） | `SeqAnalyzer.exe --open .\Main.csv --line 25` |
+| `--learn` | `check` / `export` 実行時に Error 0 ファイルを暗号化知識ベースへ自動学習 | `SeqAnalyzer.exe check .\Sample\ --learn` |
 | **終了コード** | `0`: 正常（Error 0） ／ `1`: 構文・プリフライトエラー検出 ／ `2`: 引数・I/O エラー | CI パイプライン判定に直結 |
 
 ---
