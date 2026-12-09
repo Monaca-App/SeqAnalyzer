@@ -20,29 +20,35 @@
   <rect x="3" y="34" width="1194" height="26" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
   <text x="16" y="51" class="ui" font-size="12" fill="#0f172a">ファイル(F)    編集(E)    解析(A)    設定(S)    ヘルプ(H)</text>
 
-  <!-- ツールバー -->
+  <!-- ツールバー (10 ボタン + 2 コンボ) -->
   <rect x="3" y="60" width="1194" height="38" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
   <g transform="translate(12, 66)">
-    <rect x="0" y="0" width="54" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
-    <text x="27" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">新規</text>
-    <rect x="60" y="0" width="54" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
-    <text x="87" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">開く</text>
-    <rect x="120" y="0" width="54" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
-    <text x="147" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">保存</text>
-    <rect x="186" y="0" width="76" height="26" rx="4" fill="#dcfce7" stroke="#86efac"/>
-    <text x="224" y="17" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#166534">▶ ドライラン</text>
-    <rect x="268" y="0" width="92" height="26" rx="4" fill="#e0e7ff" stroke="#818cf8"/>
-    <text x="314" y="17" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#3730a3">AI 自動生成</text>
-    <text x="380" y="17" class="ui" font-size="11" fill="#475569">言語:</text>
-    <rect x="412" y="2" width="60" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-    <text x="442" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">ja+en ▾</text>
-    <text x="484" y="17" class="ui" font-size="11" fill="#475569">分割:</text>
-    <rect x="516" y="2" width="68" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
-    <text x="550" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">per-file ▾</text>
-    <rect x="598" y="0" width="88" height="26" rx="4" fill="#15803d"/>
-    <text x="642" y="17" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#ffffff">.Md 出力</text>
-    <rect x="692" y="0" width="88" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
-    <text x="736" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">プリフライト</text>
+    <rect x="0" y="0" width="46" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="23" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">新規</text>
+    <rect x="50" y="0" width="46" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="73" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">開く</text>
+    <rect x="100" y="0" width="88" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="144" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">フォルダを開く</text>
+    <rect x="192" y="0" width="46" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="215" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">保存</text>
+    <rect x="242" y="0" width="82" height="26" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="283" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">サンプル読込</text>
+    <rect x="330" y="0" width="76" height="26" rx="4" fill="#dcfce7" stroke="#86efac"/>
+    <text x="368" y="17" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#166534">▶ ドライラン</text>
+    <rect x="410" y="0" width="84" height="26" rx="4" fill="#e0e7ff" stroke="#818cf8"/>
+    <text x="452" y="17" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#3730a3">AI 自動生成</text>
+    <text x="504" y="17" class="ui" font-size="11" fill="#475569">言語:</text>
+    <rect x="534" y="2" width="58" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="563" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">ja+en ▾</text>
+    <text x="600" y="17" class="ui" font-size="11" fill="#475569">分割:</text>
+    <rect x="630" y="2" width="66" height="22" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="663" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">per-file ▾</text>
+    <rect x="704" y="0" width="56" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="732" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">コピー</text>
+    <rect x="764" y="0" width="76" height="26" rx="4" fill="#15803d"/>
+    <text x="802" y="17" text-anchor="middle" class="ui" font-size="11" font-weight="bold" fill="#ffffff">.Md 保存</text>
+    <rect x="844" y="0" width="80" height="26" rx="4" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <text x="884" y="17" text-anchor="middle" class="ui" font-size="11" fill="#0f172a">プリフライト</text>
   </g>
 
   <!-- ===== 左ペイン (ファイル・コマンドパレット + プリフライト) ===== -->
@@ -53,11 +59,16 @@
   <rect x="122" y="106" width="136" height="26" fill="#e2e8f0" rx="4"/>
   <text x="190" y="123" text-anchor="middle" class="ui" font-size="11" fill="#334155">コマンドパレット</text>
 
-  <text x="20" y="154" class="ui" font-size="11.5" font-weight="bold" fill="#0f172a">⚠ Sample_Inspection.csv (E:1/W:0)</text>
-  <text x="34" y="176" class="ui" font-size="11" fill="#334155">└ ⚙ COMMAND: MAIN_CHECK (5 steps)</text>
-  <text x="20" y="202" class="ui" font-size="11.5" fill="#166534">✅ 01_Init_Power.csv (E:0/W:0)</text>
-  <text x="34" y="224" class="ui" font-size="11" fill="#334155">└ ⚙ COMMAND: INIT_PWR (3 steps)</text>
-  <text x="20" y="250" class="ui" font-size="11.5" fill="#166534">✅ 02_DB_Log.csv (E:0/W:0)</text>
+  <!-- 左ペイン上部: 表示モード切替コンボ -->
+  <rect x="18" y="138" width="232" height="22" rx="3" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="26" y="153" class="ui" font-size="10.5" fill="#0f172a">表示モード: プロジェクト構成 (階層)</text>
+  <text x="242" y="153" text-anchor="end" class="ui" font-size="10.5" fill="#475569">▾</text>
+
+  <text x="20" y="180" class="ui" font-size="11.5" font-weight="bold" fill="#0f172a">⚠ Sample_Inspection.csv (E:1/W:0)</text>
+  <text x="34" y="202" class="ui" font-size="11" fill="#334155">└ ⚙ COMMAND: MAIN_CHECK (5 steps)</text>
+  <text x="20" y="228" class="ui" font-size="11.5" fill="#166534">✅ 01_Init_Power.csv (E:0/W:0)</text>
+  <text x="34" y="250" class="ui" font-size="11" fill="#334155">└ ⚙ COMMAND: INIT_PWR (3 steps)</text>
+  <text x="20" y="276" class="ui" font-size="11.5" fill="#166534">✅ 02_DB_Log.csv (E:0/W:0)</text>
 
   <!-- 左下: プリフライト -->
   <rect x="10" y="474" width="248" height="190" rx="4" fill="#ffffff" stroke="#cbd5e1"/>

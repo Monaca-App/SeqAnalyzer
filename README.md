@@ -10,7 +10,7 @@
 [![Input](https://img.shields.io/badge/Input-CSV%20%2F%20TSV%20%2F%20Cache%20XML-green.svg)]()
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple.svg)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-GUI%20%2F%20CLI%20Dual-orange.svg)]()
-[![Status](https://img.shields.io/badge/Status-Planned%20(In%20Design)-yellow.svg)]()
+[![Status](https://img.shields.io/badge/Status-Active%20(v1.0)-brightgreen.svg)]()
 
 ## 📖 概要
 
@@ -20,7 +20,7 @@
 
 > [!NOTE]
 > **公開ステータスおよび詳細操作説明書のご案内**  
-> 本ツールは現在設計・開発中の公開予定製品です。画面構成・エラーコード一覧・CLI 実行手順の詳細は **[SeqAnalyzer 操作説明書](./Manual/SeqAnalyzer操作説明書.Md)** 、システム設計の詳細は **SeqAnalyzer設計仕様書.md** をご参照ください。
+> 本ツールは **Active** ステータスの無償開発支援ツールです。画面構成・エラーコード一覧・CLI 実行手順の詳細は **[SeqAnalyzer 操作説明書](./Manual/SeqAnalyzer操作説明書.Md)** 、システム設計の詳細は **SeqAnalyzer設計仕様書.md** をご参照ください。
 
 > [!IMPORTANT]
 > ### 💡 本ツール最大の設計思想・特長
@@ -45,7 +45,7 @@ flowchart TD
     Lint --> DocGen
 
     DocGen --> GUI["3ペイン GUI ツール (D&D入力 / 行ジャンプ / ライブプレビュー)"]
-    DocGen --> CLI["ヘッドレス CLI モード (CI品質ゲート / SARIF・JSON 出力)"]
+    DocGen --> CLI["ヘッドレス CLI モード (check / export / generate / knowledge)"]
 ```
 
 ---
@@ -53,19 +53,19 @@ flowchart TD
 ## ✨ 主な機能・特徴
 
 ### 1. マルチ形式入力 ＆ 複数ファイル分割構成の横断解析
-* **CSV / TSV**: BOM 有無・UTF-8 / Shift-JIS（CP932）を自動判別し、`TITLE` / `PROMPT` / `COMMAND` / `PARAM` / `SEQUENCE` セクションおよびコメント行を完全保持して解析します。
+* **CSV / TSV**: BOM 有無・UTF-8 / Shift-JIS（CP932）を自動判別し、`TITLE` / `COMMAND` / `GENERAL` / `,PARAM` / `,SEQUENCE` セクションおよびコメント行を完全保持して解析します。
 * **シーケンスキャッシュ XML（`.xml`）**: Monaca 共通基盤が生成するキャッシュ XML を直接読み込み、Excel 本体なしで CSV / TSV と同一の構文チェック・仕様書生成を行えます。
 * **複数ファイル・プロジェクト横断**: メイン工程・共通初期化・測定サブルーチン・後処理など複数に分割されたファイル群について、自動依存解決（Call Graph 構築）・複数ファイル同時投入・プロジェクト定義ファイル（`seq-project.json`）の 3 方式で横断解析します。
 
-### 2. 全 18 項目の静的構文チェック（Lint）＆ 環境プリフライト
+### 2. 全 19 項目の静的構文チェック（Lint）＆ 環境プリフライト（`SEQ-E001`〜`E010` / `SEQ-W001`〜`W008` / `SEQ-I001`）
 * **構文・論理エラー検出（`SEQ-E001`〜`SEQ-E008`）**: 未定義コマンド（類似コマンドのワンクリック修正候補提示付き）、必須引数不足、型・範囲違反、未定義ラベル参照、ループ不整合、未定義サブルーチン、外部参照ファイル欠落、ファイル間循環呼び出しを網羅的に検出します。
 * **導入・ライセンス検証（`SEQ-E009` / `SEQ-E010` / `SEQ-W007` / `SEQ-I001`）**: 使用コマンドに必要なエクステンション DLL が導入済みか、また正規ライセンスが有効かを一括検証します。本番前プリフライト用 `--require-license` オプション指定時は、未認証・期限切れをエラーとして CI ゲートでブロックできます。
 * **ファイル横断の品質警告（`SEQ-W001`〜`SEQ-W006`）**: 未使用ラベル、到達不能ステップ、余剰引数、複数ファイル横断での `Open` ➔ `Close`・トランザクション開閉漏れ、平文パスワード混入懸念、未初期化変数参照を警告します。
 
 ### 3. 多言語仕様書（`.Md`）＆ Mermaid フローチャート自動生成
-* **仕様書標準構成の自動生成**: ドキュメントヘッダ＆環境プリフライト表、AST から自動構築した Mermaid フローチャート、引数名・意味を自動付与したステップ詳細手順表、使用変数・外部リソース一覧、構文チェック診断レポートを一括生成します。
+* **仕様書標準構成の自動生成（3 セクション出力）**: ① ドキュメントヘッダ＆環境プリフライト表、② AST から自動構築した Mermaid フローチャート＆引数名・意味を自動付与したステップ詳細手順表、③ 構文チェック診断レポートを一括生成します。
 * **出力分割モード選択（`--split`）**: 顧客提出・PDF 化向けの **統合 1 ファイル（`none`）** と、全体目次＆依存グラフ付き **`INDEX.md` ＋ファイル別分割リンク（`per-file`）** をワンクリックで切り替えられます。
-* **2 層多言語・バイリンガル出力**: 見出し・コマンド説明・引数定義・Lint メッセージは内蔵辞書で完全オフライン多言語化（`ja` / `en` / `zh-CN` / `ko` / `de` および日英併記 `ja+en`）。自由コメントも原文保持・現場対訳辞書 CSV（`glossary.csv`）・任意外部翻訳連携の 3 段階から選択できます。
+* **多言語・バイリンガル出力**: 見出し・コマンド説明・引数定義・Lint メッセージは内蔵辞書で完全オフライン多言語化（`ja` / `en` / `zh-CN` / `ko` / `de` および日英併記 `ja+en`）。自由コメントは原文保持を既定とし、CLI オプション `--glossary` で現場対訳辞書 CSV（`glossary.csv`）による完全オフライン置換にも対応します。
 
 ### 4. マクロスクリプト統合編集・オフライン SVG フロー図・ドライラン実行
 * **双方向リアルタイム同期編集**: 生 CSV 編集（`Ctrl+Space` インテリセンス・350ms デバウンス再解析）と構造化表（`COMMAND` / `,PARAM` / `,SEQUENCE`）を非破壊で同期し、Shift-JIS + CRLF 安全保存（`.bak` 自動バックアップ・共通 Undo/Redo）に対応します。
@@ -86,7 +86,7 @@ flowchart TD
 
 * **左ペイン（入力＆依存ツリー＆必要ライセンス）**: CSV / TSV / `.xml` / フォルダのドラッグ＆ドロップ受付、単体一覧／プロジェクト依存ツリー切替、ファイルごとの合否バッジ表示、必要アドイン＆ライセンス状態の自動集約表示を行います。
 * **中央ペイン（ソース＆構文チェック）**: シーケンスソース表示、エラー／警告行のハイライト、診断クリックでの該当ファイル・該当行ジャンプ、および類似コマンドのワンクリック置換に対応します。
-* **右ペイン（多言語 `.Md` ライブプレビュー＆出力）**: 出力言語（日本語／英語／日英併記 等）・出力分割モード・コメント変換モードに応じたリアルタイムプレビューと、ワンクリック保存・一括出力を提供します。
+* **右ペイン（多言語 `.Md` ライブプレビュー＆出力）**: 出力言語（6 言語）・出力分割モード・各種セクション出力設定に応じたリアルタイムプレビューと、ワンクリック保存・一括出力を提供します。
 
 ### 2. 複数ファイル依存グラフ ＆ 環境プリフライト画面
 
@@ -108,15 +108,14 @@ flowchart TD
 
 | サブコマンド / オプション | 説明 | 実行例 |
 | :--- | :--- | :--- |
-| `check <path>` | 静的構文チェックのみ実行（単体・複数ファイル横断・CI 品質ゲート用） | `SeqAnalyzer.exe check .\Sample\ --strict` |
+| `check <path>` | 静的構文チェックのみ実行（単体・複数ファイル横断・CI 品質ゲート用） | `SeqAnalyzer.exe check .\Sample\ --require-license` |
 | `export <path>` | 構文チェック ＋ 多言語仕様書 `.Md` 自動生成 | `SeqAnalyzer.exe export .\Main.csv -o .\Doc\ --lang ja+en --split per-file` |
-| `--project <json>` | 複数ファイル構成マニフェスト（`seq-project.json`）を指定して横断解析 | `--project .\seq-project.json` |
 | `--ext-dir <path>` | 文法プロバイダ（エクステンション DLL）探索ディレクトリを指定 | `--ext-dir "C:\Program Files\MonacaApp"` |
+| `--catalog <path>` | コマンドカタログ定義ファイル（JSON）を明示指定 | `--catalog .\catalog.json` |
 | `--require-license` | エクステンション存在時のライセンス未認証／期限切れを Error（`SEQ-E010`）扱い | `SeqAnalyzer.exe check .\Main.csv --require-license` |
 | `--split <mode>` | 出力分割方式（`none`：統合 1 冊 ／ `per-file`：`INDEX.md` 付分割） | `--split per-file` |
 | `--lang <codes>` | 出力言語指定（`ja`, `en`, `ja+en`, `zh-CN`, `ko`, `de`） | `--lang ja+en` |
 | `--glossary <csv>` | 現場対訳辞書 CSV 指定（オフラインコメント置換） | `--glossary .\glossary.csv` |
-| `--format <fmt>` | 診断レポート形式（`text` / `json` / `sarif`） | `--format sarif` |
 | `generate` | 機器マニュアル・指示から `*_prompt.md` ＋ `*.csv` をスタンドアローン AI 自動生成 | `SeqAnalyzer.exe generate --device "Yoko_G200" --domain GPIB --manual ".\IMGS210.pdf" -o .\Out` |
 | `knowledge` | 暗号化知識ベース（`.mkb` / `.xml`）のインポート＆マージ・公開パック出力・サンプル一括構築 | `SeqAnalyzer.exe knowledge export .\knowledge_store.mkb` |
 | `--open <path>` | GUI 編集モードで指定ファイル・指定行を直接開く（他アプリ連携用） | `SeqAnalyzer.exe --open .\Main.csv --line 25` |
@@ -133,14 +132,14 @@ flowchart TD
 | **必須ランタイム** | .NET Framework 4.8（※ Microsoft Excel 本体不要・完全オフライン動作） |
 | **対応入力形式** | CSV / TSV（Shift-JIS・UTF-8 自動判別）、シーケンスキャッシュ `.xml`、`seq-project.json` |
 | **連携対象シリーズ** | [GpibAddIn](https://github.com/Monaca-App/GpibAddIn) ・ [TermAddIn](https://github.com/Monaca-App/TermAddIn) ・ [VisionAddIn](https://github.com/Monaca-App/VisionAddIn) ・ [DBAddIn](https://github.com/Monaca-App/DBAddIn) |
-| **提供形態（予定）** | 単独実行バイナリ（`SeqAnalyzer.exe`）／ MSI インストーラー配布 |
+| **提供形態** | 単独実行バイナリ（`SeqAnalyzer.exe`）／ MSI インストーラー配布（**Active**） |
 
 ---
 
-## 💳 提供形態・ライセンス方針（予定）
+## 💳 提供形態・ライセンス方針
 
-* **位置づけ**: [c2c](https://github.com/Monaca-App/c2c) や [TermEmulator](https://github.com/Monaca-App/TermEmulator) と並ぶ **Monacaアプリ工房 公式開発支援コンパニオンツール** として単独配布し、将来的に各 Excel アドインのツールメニューからも直接起動できる連携設計を採用します。
-* **公開時期・詳細**: 正式リリース時の配布形式・ライセンス条件は公開に合わせて本ページへ掲載予定です。
+* **位置づけ**: [c2c](https://github.com/Monaca-App/c2c) や [TermEmulator](https://github.com/Monaca-App/TermEmulator) と並ぶ **Monacaアプリ工房 公式開発支援コンパニオンツール** として単独配布（無償ツール）しており、各製品・エミュレータ環境と連携して利用できます。
+* **配布・利用条件**: 単独実行バイナリ（`SeqAnalyzer.exe`）および MSI インストーラーとして提供しています（Excel 本体不要・完全オフライン動作）。
 
 ---
 
