@@ -136,6 +136,29 @@ flowchart TD
 
 ---
 
+## 🚀 セットアップ・起動手順
+
+<a href="https://github.com/Monaca-App/SeqAnalyzer/raw/main/Setup/SeqAnalyzer_Setup.zip" title="クリックするとセットアッププログラム一式をダウンロードします">
+  <img src="images/Monaca_app_get.jpg" width="140" alt="プログラム（入手）" />
+</a>
+
+> 上記の **「プログラム（入手）」アイコン** をクリックすると、セットアッププログラム一式（[`SeqAnalyzer_Setup.zip`](https://github.com/Monaca-App/SeqAnalyzer/raw/main/Setup/SeqAnalyzer_Setup.zip)）が直接ダウンロードされます。展開後、`SeqAnalyzer\setup.exe`（または `SeqAnalyzer.Setup.msi`）を実行してください。
+
+### インストール・起動ステップ
+1. 配布アーカイブ **[`SeqAnalyzer_Setup.zip`](https://github.com/Monaca-App/SeqAnalyzer/raw/main/Setup/SeqAnalyzer_Setup.zip)** を展開し、 **`SeqAnalyzer/`** フォルダ内の **`setup.exe`** （または **`SeqAnalyzer.Setup.msi`** ）を実行します。
+   * ※ インストール時は管理者権限（UAC 承認）が必要です（Microsoft Excel 本体不要・完全オフライン動作）。
+   * ※ 既定のインストール先は `C:\Program Files (x86)\Monaca_App_Store\Monaca SeqAnalyzer\` です。
+2. スタートメニューまたはインストールフォルダ内の **`SeqAnalyzer.exe`** を起動します（無償ツールのためライセンスファイル不要で全機能をご利用いただけます）。
+
+### ⚠️ インストール・初回起動時にセキュリティ確認が表示される場合
+* **Microsoft Defender SmartScreen（「Windows によって PC が保護されました」）**: 画面内の **「詳細情報」** → **「実行」** をクリックしてください。
+* **ダウンロードファイルのブロック**: ファイルのプロパティ（「全般」タブ下部）で **「許可する」** （または「ブロックの解除」）にチェックを入れて適用してください。
+
+### アンインストール手順
+* 稼働中の `SeqAnalyzer.exe` を終了した上で、Windows の「設定」>「アプリ」>「インストールされているアプリ」から **`Monaca SeqAnalyzer`** を選択してアンインストールしてください。
+
+---
+
 ## 💳 提供形態・ライセンス方針
 
 * **位置づけ**: [c2c](https://github.com/Monaca-App/c2c) や [TermEmulator](https://github.com/Monaca-App/TermEmulator) と並ぶ **Monacaアプリ工房 公式開発支援コンパニオンツール** として単独配布（無償ツール）しており、各製品・エミュレータ環境と連携して利用できます。
