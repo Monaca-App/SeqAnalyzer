@@ -7,14 +7,14 @@
 ---
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-blue.svg)](https://www.microsoft.com/)
-[![Input](https://img.shields.io/badge/Input-CSV%20%2F%20TSV%20%2F%20Cache%20XML-green.svg)]()
+[![Input](https://img.shields.io/badge/Input-CSV%20%2F%20TSV%20%2F%20XLSX%20%2F%20XML-green.svg)]()
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple.svg)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-GUI%20%2F%20CLI%20Dual-orange.svg)]()
 [![Status](https://img.shields.io/badge/Status-Active%20(v1.0)-brightgreen.svg)]()
 
 ## 📖 概要
 
-**SeqAnalyzer** は、「Monacaアプリ工房」シリーズ（[GpibAddIn](https://github.com/Monaca-App/GpibAddIn) ・ [TermAddIn](https://github.com/Monaca-App/TermAddIn) ・ [VisionAddIn](https://github.com/Monaca-App/VisionAddIn) ・ [DBAddIn](https://github.com/Monaca-App/DBAddIn)）で利用するマクロスクリプト（CSV / TSV / キャッシュ `.xml`）を対象に、 **非破壊ラウンドトリップ編集（生 CSV ⇔ 構造化表）・静的構文チェック（Lint）＆ 環境プリフライト・多言語仕様書（`.Md`）＆ オフライン SVG フロー図プレビュー・ドライラン実行・スタンドアローン AI 生成＆対話型チャット（AES-256＋HMAC-SHA256 暗号化知識ベース `.mkb`）** を完全オフラインで完結させる公式開発支援ワークベンチです。
+**SeqAnalyzer** は、「Monacaアプリ工房」シリーズ（[GpibAddIn](https://github.com/Monaca-App/GpibAddIn) ・ [TermAddIn](https://github.com/Monaca-App/TermAddIn) ・ [VisionAddIn](https://github.com/Monaca-App/VisionAddIn) ・ [DBAddIn](https://github.com/Monaca-App/DBAddIn)）で利用するマクロスクリプト（CSV / TSV / `.seq` / Excel `.xlsx`・`.xlsm` / キャッシュ＆プロファイル・エミュレータ `.xml`）を対象に、 **非破壊ラウンドトリップ編集（生 CSV ⇔ 構造化表）・静的構文チェック（Lint）＆ 環境プリフライト・多言語仕様書（`.Md`）＆ オフライン SVG フロー図プレビュー・ドライラン実行・スタンドアローン AI 生成＆対話型チャット（AES-256＋HMAC-SHA256 暗号化知識ベース `.mkb`）** を完全オフラインで完結させる公式開発支援ワークベンチです。
 
 引数なしの標準起動では直感的な **3 ペイン GUI ツール** として、引数指定実行では CI・バッチ一括検証に最適な **ヘッドレス CLI ツール** として動作するデュアル構成を採用しています。
 
@@ -53,11 +53,12 @@ flowchart TD
 ## ✨ 主な機能・特徴
 
 ### 1. マルチ形式入力 ＆ 複数ファイル分割構成の横断解析
-* **CSV / TSV**: BOM 有無・UTF-8 / Shift-JIS（CP932）を自動判別し、実行ランタイムと同一仕様で 1 行内のカンマ `,`・タブ `\t`・スペース混在、行末 `;` コメント、および `TITLE` / `COMMAND` / `GENERAL` / `PARAM` / `SEQUENCE`・コメント行（`;` / `#` / `//`）を完全保持して解析します。
-* **シーケンスキャッシュ XML（`.xml`）**: Monaca 共通基盤が生成するキャッシュ XML を直接読み込み、Excel 本体なしで CSV / TSV と同一の構文チェック・仕様書生成を行えます。
+* **CSV / TSV / `.seq`**: BOM 有無・UTF-8 / Shift-JIS（CP932）を自動判別し、実行ランタイムと同一仕様で 1 行内のカンマ `,`・タブ `\t`・スペース混在、行末 `;` コメント、および `TITLE` / `COMMAND` / `GENERAL` / `PARAM` / `SEQUENCE`・コメント行（`;` / `#` / `//`）を完全保持して解析します。
+* **Excel シーケンスブック（`.xlsx` / `.xlsm`）**: Excel 本体や外部ライブラリを使わず（.NET 標準 `ZipArchive` / `XDocument` のみ）、シーケンスブックの直接読込・編集・既存ブック非破壊更新・新規作成に対応します。
+* **キャッシュ＆プロファイル・エミュレータ XML（`.xml`）**: シーケンスキャッシュ XML に加え、6 種のプロファイル／エミュレータ設定 XML（`VisionCameraProfile` / `VisionEmulatorConfig` / `TermEmulatorProfile` / `DbEmulatorConfig` / `DbProfiles` / `GpibDevice`）の直接読込・編集・静的妥当性検証（`PROF-E001` / `PROF-W001` / `PROF-W002`）に対応します。
 * **複数ファイル・プロジェクト横断**: メイン工程・共通初期化・測定サブルーチン・後処理など複数に分割されたファイル群について、自動依存解決（Call Graph 構築）・複数ファイル同時投入・プロジェクト定義ファイル（`seq-project.json`）の 3 方式で横断解析します。
 
-### 2. 全 19 項目の静的構文チェック（Lint）＆ 環境プリフライト（`SEQ-E001`〜`E010` / `SEQ-W001`〜`W008` / `SEQ-I001`）
+### 2. 全 22 項目の静的構文チェック（Lint）＆ 環境プリフライト（`SEQ-E001`〜`E010` / `W001`〜`W008` / `I001` ＋ `PROF-E001` / `W001`〜`W002`）
 * **構文・論理エラー検出（`SEQ-E001`〜`SEQ-E008`）**: 未定義コマンド（類似コマンドのワンクリック修正候補提示付き）、必須引数不足、型・範囲違反、未定義ラベル参照、ループ不整合、未定義サブルーチン、外部参照ファイル欠落、ファイル間循環呼び出しを網羅的に検出します。
 * **導入・ライセンス検証（`SEQ-E009` / `SEQ-E010` / `SEQ-W007` / `SEQ-I001`）**: 使用コマンドに必要なエクステンション DLL が導入済みか、また正規ライセンスが有効かを一括検証します。本番前プリフライト用 `--require-license` オプション指定時は、未認証・期限切れをエラーとして CI ゲートでブロックできます。
 * **ファイル横断の品質警告（`SEQ-W001`〜`SEQ-W006`）**: 未使用ラベル、到達不能ステップ、余剰引数、複数ファイル横断での `Open` ➔ `Close`・トランザクション開閉漏れ、平文パスワード混入懸念、未初期化変数参照を警告します。
@@ -116,10 +117,10 @@ flowchart TD
 | `--split <mode>` | 出力分割方式（`none`：統合 1 冊 ／ `per-file`：`INDEX.md` 付分割） | `--split per-file` |
 | `--lang <codes>` | 出力言語指定（`ja`, `en`, `ja+en`, `zh-CN`, `ko`, `de`） | `--lang ja+en` |
 | `--glossary <csv>` | 現場対訳辞書 CSV 指定（オフラインコメント置換） | `--glossary .\glossary.csv` |
-| `generate` | 機器マニュアル・指示から `*_prompt.md` ＋ `*.csv` をスタンドアローン AI 自動生成 | `SeqAnalyzer.exe generate --device "Yoko_G200" --domain GPIB --manual ".\IMGS210.pdf" -o .\Out` |
-| `knowledge` | 暗号化知識ベース（`.mkb` / `.xml`）のインポート＆マージ・公開パック出力・サンプル一括構築 | `SeqAnalyzer.exe knowledge export .\knowledge_store.mkb` |
+| `generate` | 機器マニュアル・指示から `*_prompt.md` ＋ `*.csv` をスタンドアローン AI 自動生成（`--device`, `--domain`, `--manual`, `--instruction`, `--endpoint`, `--model`, `--offline-only`, `--external-teacher`, `--api-key`, `--knowledge-store`, `-o`） | `SeqAnalyzer.exe generate --device "Yoko_G200" --domain GPIB --manual ".\IMGS210.pdf" -o .\Out` |
+| `knowledge` | 暗号化知識ベース（`.mkb` / `.xml`）の `import`（マージ）・`export`（`--split` で公開分割出力）・`bootstrap`（`--domain` でサンプル一括構築）・`--knowledge-store` 指定 | `SeqAnalyzer.exe knowledge bootstrap .\Sample\ --domain GPIB` |
 | `--open <path>` | GUI 編集モードで指定ファイル・指定行を直接開く（他アプリ連携用） | `SeqAnalyzer.exe --open .\Main.csv --line 25` |
-| `--learn` | `check` / `export` 実行時に Error 0 ファイルを暗号化知識ベースへ自動学習 | `SeqAnalyzer.exe check .\Sample\ --learn` |
+| `--learn` | `check` / `export` 実行時に Error 0 ファイルを暗号化知識ベースへ自動学習（`--knowledge-store <path>` 指定可） | `SeqAnalyzer.exe check .\Sample\ --learn` |
 | **終了コード** | `0`: 正常（Error 0） ／ `1`: 構文・プリフライトエラー検出 ／ `2`: 引数・I/O エラー | CI パイプライン判定に直結 |
 
 ---
@@ -130,7 +131,7 @@ flowchart TD
 | :--- | :--- |
 | **OS** | Windows 10 / Windows 11 (64bit / 32bit) |
 | **必須ランタイム** | .NET Framework 4.8（※ Microsoft Excel 本体不要・完全オフライン動作） |
-| **対応入力形式** | CSV / TSV（Shift-JIS・UTF-8 自動判別）、シーケンスキャッシュ `.xml`、`seq-project.json` |
+| **対応入力形式** | CSV / TSV / `.seq`（Shift-JIS・UTF-8 自動判別）、Excel シーケンスブック（`.xlsx` / `.xlsm`）、キャッシュ＆プロファイル・エミュレータ `.xml`、`seq-project.json` |
 | **連携対象シリーズ** | [GpibAddIn](https://github.com/Monaca-App/GpibAddIn) ・ [TermAddIn](https://github.com/Monaca-App/TermAddIn) ・ [VisionAddIn](https://github.com/Monaca-App/VisionAddIn) ・ [DBAddIn](https://github.com/Monaca-App/DBAddIn) |
 | **提供形態** | 単独実行バイナリ（`SeqAnalyzer.exe`）／ MSI インストーラー配布（**Active**） |
 

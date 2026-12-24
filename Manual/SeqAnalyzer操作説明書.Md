@@ -5,7 +5,7 @@
 
 ---
 
-本書は、「Monacaアプリ工房」シリーズの計測・制御マクロスクリプト（CSV / TSV / キャッシュ `.xml`）を対象に、 **非破壊ラウンドトリップ編集（生 CSV ⇔ 構造化表）・静的構文チェック（Lint）＆ 環境プリフライト・多言語仕様書（`.Md`）＆ オフライン SVG フロー図プレビュー・ドライラン実行・スタンドアローン AI 生成＆対話型チャット（暗号化知識ベース `.mkb`）** を 1 つに統合した公式開発支援ワークベンチ **「Monaca SeqAnalyzer」** の総合操作説明書です。
+本書は、「Monacaアプリ工房」シリーズの計測・制御マクロスクリプト（CSV / TSV / `.seq` / Excel `.xlsx`・`.xlsm` / キャッシュ＆プロファイル・エミュレータ `.xml`）を対象に、 **非破壊ラウンドトリップ編集（生 CSV ⇔ 構造化表）・静的構文チェック（Lint）＆ 環境プリフライト・多言語仕様書（`.Md`）＆ オフライン SVG フロー図プレビュー・ドライラン実行・スタンドアローン AI 生成＆対話型チャット（暗号化知識ベース `.mkb`）** を 1 つに統合した公式開発支援ワークベンチ **「Monaca SeqAnalyzer」** の総合操作説明書です。
 
 > [!NOTE]
 > **本操作説明書の対象範囲**  
@@ -32,8 +32,8 @@
   - [4.1 出力言語・分割出力モード・出力セクションの設定](#41-出力言語分割出力モード出力セクションの設定)
   - [4.2 本番ライセンス厳格モードと CLI 専用オプション（`--glossary` / `--ext-dir` / `--catalog`）](#42-本番ライセンス厳格モードと-cli-専用オプション--glossary----ext-dir----catalog)
 - [第 5 章 静的構文チェック＆プリフライト・エラーコード一覧と対処法](#第-5-章-静的構文チェックプリフライトエラーコード一覧と対処法)
-  - [5.1 Error（`SEQ-E001` 〜 `SEQ-E010`）](#51-errorseq-e001--seq-e010)
-  - [5.2 Warning（`SEQ-W001` 〜 `SEQ-W008`）および Info（`SEQ-I001`）](#52-warningseq-w001--seq-w008および-infoseq-i001)
+  - [5.1 Error（`SEQ-E001` 〜 `SEQ-E010` / `PROF-E001`）](#51-errorseq-e001--seq-e010--prof-e001)
+  - [5.2 Warning（`SEQ-W001` 〜 `SEQ-W008` / `PROF-W001` 〜 `PROF-W002`）および Info（`SEQ-I001`）](#52-warningseq-w001--seq-w008--prof-w001--prof-w002および-infoseq-i001)
 - [第 6 章 スタンドアローン AI 生成・対話型チャット・暗号化知識ベース運用](#第-6-章-スタンドアローン-ai-生成対話型チャット暗号化知識ベース運用)
 - [第 7 章 実践チュートリアル（目的別 3 つの操作手順）](#第-7-章-実践チュートリアル目的別-3-つの操作手順)
   - [7.1 シナリオ A：手書き CSV の構文チェックとエラー修正](#71-シナリオ-a手書き-csv-の構文チェックとエラー修正)
@@ -61,8 +61,10 @@
 
 | 入力形式 | 対応詳細 |
 | :--- | :--- |
-| **CSV / TSV** | UTF-8（BOM 有無）および Shift-JIS（CP932）を自動判別。実行ランタイムと同一仕様で 1 行内のカンマ `,`・タブ `\t`・スペース混在、行末 `;` コメント、行頭カンマ省略子要素および `;` / `#` / `//` コメント行を完全保持して解析。 |
+| **CSV / TSV / `.seq`** | UTF-8（BOM 有無）および Shift-JIS（CP932）を自動判別。実行ランタイムと同一仕様で 1 行内のカンマ `,`・タブ `\t`・スペース混在、行末 `;` コメント、行頭カンマ省略子要素および `;` / `#` / `//` コメント行を完全保持して解析。 |
+| **Excel シーケンスブック（`.xlsx` / `.xlsm`）** | Microsoft Excel 本体や外部ライブラリを使わず（.NET 標準 `ZipArchive` / `XDocument` のみ）、シーケンスシートの直接読込・編集・既存ブック非破壊更新（他シート・書式・マクロ保持）・新規ブック作成に対応。 |
 | **シーケンスキャッシュ XML（`.xml`）** | Monaca 共通基盤が生成するキャッシュ XML を直接読み込み、Excel 本体不要で CSV と同一の構文チェック・仕様書生成を実施。 |
+| **プロファイル＆エミュレータ設定 XML（`.xml`）** | `VisionCameraProfile`（`Profile_*.xml`）・`VisionEmulatorConfig`（`*.vemu.xml`）・`TermEmulatorProfile`（`*.temu.xml`）・`DbEmulatorConfig`（`*.demu.xml`）・`DbProfiles`・`GpibDevice` の 6 種 XML の解析・編集・静的妥当性検証（`PROF-*`）に対応。 |
 | **複数ファイル・プロジェクト構成** | ① `Call`（`file.csv::SUB` 形式を含む）の参照追跡による自動依存グラフ構築、② 複数ファイル同時ドラッグ＆ドロップ／フォルダ指定、③ `seq-project.json` マニフェスト指定の 3 方式に対応。 |
 
 ## 1.3 はじめて使う方向け・基本用語の解説（公式参考リンク付き）
@@ -101,7 +103,7 @@
 
 | メニュー分類 | 主な項目 | 機能・操作説明 |
 | :--- | :--- | :--- |
-| **`ファイル(F)`** | `ファイルを開く...` / `フォルダを開く...` / `Markdown 保存...` / `終了(X)` | 解析対象シーケンスの読み込み・仕様書保存・アプリケーション終了を行います（終了時のウィンドウ位置・サイズを自動記憶し、次回起動時に復元します）。 |
+| **`ファイル(F)`** | `新規作成` / `ファイルを開く...` / `フォルダを開く...` / `サンプル読込` / `上書き保存` / `名前を付けて保存...` / `Markdown 保存...` / `フロー図 SVG 保存...` / `終了(X)` | スクリプトの新規作成・読込・保存（CSV / TSV / `.xlsx` / `.xlsm` / `.xml`）、Markdown 仕様書出力、SVG フロー図保存、アプリケーション終了を行います（終了時のウィンドウ位置・サイズを自動記憶し、次回起動時に復元します）。 |
 | **`編集(E)`** | `元に戻す(U)` / `やり直し(R)` / ステップ編集操作 | 生 CSV 編集および構造化表編集に対する Undo / Redo・ステップ編集操作を行います。 |
 | **`解析(A)`** | `再解析実行` / `ドライラン実行(D) (F5)` / `AI サンプル自動生成(G)...` / `現在のシーケンスを学習(L)` / `読込時に Error 0 シーケンスを自動学習(U)` / `依存グラフ・プリフライト要約を表示...` / `依存関係グラフ表示(R)...` / `エミュレータ連携起動(M)` | 静的構文解析・プリフライト検証（RSA-2048 署名・期限・環境照合）・複数ファイル依存関係グラフ表示・ドライラン・AI 自動生成・学習・エミュレータ連携起動を実行します。 |
 | **`設定(S)`** | `設定・出力オプション...` / `設定(S)...` / `設定エラー履歴(H)...` | 出力言語（6 言語）・分割出力モード・Mermaid／プリフライト／診断出力・本番ライセンス厳格モードを設定するダイアログ、シリーズ共通設定ダイアログ（UI 言語切替等）、および **設定エラー履歴** ダイアログを表示します。 |
@@ -182,7 +184,7 @@
 
 # 第 5 章 静的構文チェック＆プリフライト・エラーコード一覧と対処法
 
-## 5.1 Error（`SEQ-E001` 〜 `SEQ-E010`）
+## 5.1 Error（`SEQ-E001` 〜 `SEQ-E010` / `PROF-E001`）
 
 | コード | 検出内容 | 主な対処法 |
 | :---: | :--- | :--- |
@@ -196,8 +198,9 @@
 | **`SEQ-E008`** | 循環呼び出し検出 | `A ➔ B ➔ A` のような無限ループ参照を解消します。 |
 | **`SEQ-E009`** | 必要エクステンション未導入 | 表示された対象アドイン・エクステンションを該当 PC へインストールします。 |
 | **`SEQ-E010`** | 本番ライセンス不足 | 該当 `*.License` ファイルを `%USERPROFILE%\Desktop\Monaca\License\` へ配置します。 |
+| **`PROF-E001`** | プロファイル／エミュレータ XML 構文・必須値違反 | XML 構文エラーや必須属性欠落・値範囲違反（Vision `Source`/ROI 座標・解像度、DB `Name`/`ProviderId`、GPIB `Address_1st` 0〜30 / `TimeoutMs`、ポート番号 1〜65535）を修正します。 |
 
-## 5.2 Warning（`SEQ-W001` 〜 `SEQ-W008`）および Info（`SEQ-I001`）
+## 5.2 Warning（`SEQ-W001` 〜 `SEQ-W008` / `PROF-W001` 〜 `PROF-W002`）および Info（`SEQ-I001`）
 
 | コード | 重大度 | 検出内容 | 対処の目安 |
 | :---: | :---: | :--- | :--- |
@@ -209,6 +212,8 @@
 | **`SEQ-W006`** | Warning | 未定義パラメータ参照 | 参照している `$PARAM$` 形式のパラメータ定義（`,PARAM`）または事前代入元を確認します。 |
 | **`SEQ-W007`** | Warning | ライセンス未認証（試用動作） | 試用確認なら問題なし。本番運用前に正規ライセンスを配置します。 |
 | **`SEQ-W008`** | Warning | Shift-JIS（CP932）非互換文字 | 保存時に文字化けする文字を修正するか、UTF-8 BOM 保存を選択します。 |
+| **`PROF-W001`** | Warning | プロファイル／エミュレータ XML 設定警告 | 正規化 ROI 座標の 0.0〜1.0 範囲超過や `VisionEmulatorConfig` の `<Channel>` 未定義を確認します。 |
+| **`PROF-W002`** | Warning | シーケンス⇔プロファイル参照不整合 | シーケンスが参照中の ROI 名がプロファイル XML および `Cam_SetROI` のいずれにも未定義のため定義を補完します。 |
 | **`SEQ-I001`** | Info | 必要エクステンション＆ライセンス一覧 | 導入・ライセンス状態サマリーとして承認資料へ添付できます。 |
 
 ---
@@ -251,8 +256,8 @@
 # 第 8 章 コマンドライン（CLI）モードリファレンス
 
 ```cmd
-REM 1. フォルダ配下の全シーケンスを静的チェック＋Error 0 ファイルを自動学習
-SeqAnalyzer.exe check .\Sample\ --learn
+REM 1. フォルダ配下の全シーケンスを静的チェック＋Error 0 ファイルを自動学習（ストア指定可）
+SeqAnalyzer.exe check .\Sample\ --learn --knowledge-store .\knowledge_store.mkb
 
 REM 2. 本番投入前プリフライト（DLL 導入有無＋ライセンス必須検証）
 SeqAnalyzer.exe check .\Main_Inspect.csv --require-license
@@ -261,11 +266,14 @@ REM 3. 日英併記・ファイル別分割仕様書（INDEX.md 付・対訳辞�
 SeqAnalyzer.exe export .\Main_Inspect.csv -o .\Doc\ --lang ja+en --split per-file --glossary .\glossary.csv --ext-dir "C:\Program Files\MonacaApp" --catalog .\catalog.json
 
 REM 4. 機器マニュアル PDF から *_prompt.md ＋ *.csv をスタンドアローン AI 自動生成
-SeqAnalyzer.exe generate --device "Yoko_G200" --domain GPIB --manual ".\IMGS210.pdf" -o .\Out
+REM    追加オプション: --instruction "<指示>" / --endpoint <url> / --model <name> / --offline-only / --external-teacher --api-key <key> / --knowledge-store <path>
+SeqAnalyzer.exe generate --device "Yoko_G200" --domain GPIB --manual ".\IMGS210.pdf" --offline-only -o .\Out
 
-REM 5. 暗号化知識ベースの配布パック出力・別 PC でのマージ取込
+REM 5. 暗号化知識ベースの配布パック出力・別 PC 取込・サンプル一括構築（--split / --domain / --knowledge-store 指定可）
 SeqAnalyzer.exe knowledge export .\knowledge_store.mkb
+SeqAnalyzer.exe knowledge export .\PublicPackDir --split
 SeqAnalyzer.exe knowledge import .\knowledge_store.mkb
+SeqAnalyzer.exe knowledge bootstrap .\Sample\ --domain GPIB
 
 REM 6. 指定ファイル・指定行を GUI 編集モードで直接開く（他アプリ連携用）
 SeqAnalyzer.exe --open .\Main_Inspect.csv --line 25
