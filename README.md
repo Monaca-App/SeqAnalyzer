@@ -54,7 +54,7 @@ flowchart TD
 
 ### 1. マルチ形式入力 ＆ 複数ファイル分割構成の横断解析
 * **CSV / TSV / `.seq`**: BOM 有無・UTF-8 / Shift-JIS（CP932）を自動判別し、実行ランタイムと同一仕様で 1 行内のカンマ `,`・タブ `\t`・スペース混在、行末 `;` コメント、および `TITLE` / `COMMAND` / `GENERAL` / `PARAM` / `SEQUENCE`・コメント行（`;` / `#` / `//`）を完全保持して解析します。
-* **Excel シーケンスブック（`.xlsx` / `.xlsm`）**: Excel 本体や外部ライブラリを使わず（.NET 標準 `ZipArchive` / `XDocument` のみ）、シーケンスブックの直接読込・編集・既存ブック非破壊更新・新規作成に対応します。
+* **Excel シーケンスブック（`.xlsx` / `.xlsm`）**: Excel 本体や外部ライブラリを使わず（.NET 標準 `ZipArchive` / `XDocument` のみ）、2 行 1 組構造（`開始位置`・`Wait(ms)`・`Result`・パラメータ見出し）の直接読込、ガイドシート記載または同一フォルダの参照 CSV 自動連携によるマクロ名スペルミス QuickFix 検証、および保存時の 2 行結合 3D ハイパーリンクボタン・構造メタ情報完全復元に対応します。
 * **キャッシュ＆プロファイル・エミュレータ XML（`.xml`）**: シーケンスキャッシュ XML に加え、6 種のプロファイル／エミュレータ設定 XML（`VisionCameraProfile` / `VisionEmulatorConfig` / `TermEmulatorProfile` / `DbEmulatorConfig` / `DbProfiles` / `GpibDevice`）の直接読込・編集・静的妥当性検証（`PROF-E001` / `PROF-W001` / `PROF-W002`）に対応します。
 * **複数ファイル・プロジェクト横断**: メイン工程・共通初期化・測定サブルーチン・後処理など複数に分割されたファイル群について、自動依存解決（Call Graph 構築）・複数ファイル同時投入・プロジェクト定義ファイル（`seq-project.json`）の 3 方式で横断解析します。
 
@@ -63,7 +63,9 @@ flowchart TD
 * **導入・ライセンス検証（`SEQ-E009` / `SEQ-E010` / `SEQ-W007` / `SEQ-I001`）**: 使用コマンドに必要なエクステンション DLL が導入済みか、また正規ライセンスが有効かを一括検証します。本番前プリフライト用 `--require-license` オプション指定時は、未認証・期限切れをエラーとして CI ゲートでブロックできます。
 * **ファイル横断の品質警告（`SEQ-W001`〜`SEQ-W006`）**: 未使用ラベル、到達不能ステップ、余剰引数、複数ファイル横断での `Open` ➔ `Close`・トランザクション開閉漏れ、平文パスワード混入懸念、未初期化変数参照を警告します。
 
-### 3. 多言語仕様書（`.Md`）＆ Mermaid フローチャート自動生成
+### 3. 多言語仕様書（`.Md` / スタンドアロン HTML ビューア＆出力）＆ 収集データグラフ・報告書作成
+* **HTML 仕様書ビューア ＆ 印刷出力**: Markdown 記法を知らないユーザーでもそのまま閲覧・ブラウザ印刷（PDF 化）できるよう、右ペイン先頭に **仕様書ビューア (HTML)**（Mermaid フロー図をオフライン SVG へ自動埋込）を標準搭載し、`.html` 出力（CLI `--html` 含む）に対応します。
+* **収集データグラフ化 ＆ 3 スタイル報告書ウィザード**: `.xlsx` / `.csv` の測定テーブルを自動抽出し、統計サマリー（$N$・平均・$\sigma$・$C_p$ / $C_{pk}$・合格率）＋ 3 種オフライン SVG グラフ（時系列トレンド・ヒストグラム・X-Y 特性）＋ 3 種の報告書スタイル（出荷検査成績書・評価試験報告書・異常解析レポート：`.Md` / `.svg` / 印刷用 `.html`）をウィザードまたは CLI `report` でワンクリック生成できます。
 * **仕様書標準構成の自動生成（3 セクション出力）**: ① ドキュメントヘッダ＆環境プリフライト表、② AST から自動構築した Mermaid フローチャート＆引数名・意味を自動付与したステップ詳細手順表、③ 構文チェック診断レポートを一括生成します。
 * **出力分割モード選択（`--split`）**: 顧客提出・PDF 化向けの **統合 1 ファイル（`none`）** と、全体目次＆依存グラフ付き **`INDEX.md` ＋ファイル別分割リンク（`per-file`）** をワンクリックで切り替えられます。
 * **多言語・バイリンガル出力**: 見出し・コマンド説明・引数定義・Lint メッセージは内蔵辞書で完全オフライン多言語化（`ja` / `en` / `zh-CN` / `ko` / `de` および日英併記 `ja+en`）。自由コメントは原文保持を既定とし、CLI オプション `--glossary` で現場対訳辞書 CSV（`glossary.csv`）による完全オフライン置換にも対応します。
@@ -72,8 +74,9 @@ flowchart TD
 * **双方向リアルタイム同期編集**: 生 CSV 編集（`Ctrl+Space` インテリセンス・350ms デバウンス再解析）と構造化表（`COMMAND` / `,PARAM` / `,SEQUENCE`）を非破壊で同期し、Shift-JIS + CRLF 安全保存（`.bak` 自動バックアップ・共通 Undo/Redo）に対応します。
 * **完全オフライン SVG プレビュー＆ドライラン（`F5`）**: 外部ネットワーク不要でフロー図 SVG をライブ描画・保存でき、実機なしで変数展開・制御フローをステップ実行トレースおよびエミュレータ連携起動（`TermEmulator` / `DbEmulator` / `VisionEmulator`）を行えます。
 
-### 5. スタンドアローン AI 生成・対話型チャット・暗号化自己学習（`.mkb`）
-* **2 段階 AI 自動生成 ＆ Lint 自己修復**: ローカル PDF/テキストからの軽量 RAG により `*_prompt.md` ＋ `*.csv` を自動生成し、Lint エラーを自己修復（ローカル LLM 未起動時はオフラインテンプレート合成へ自動フォールバック）。
+### 5. 「出来る事（CSV）」と「やりたいこと（Excel）」の AI 2 層統合・チャット・自己学習（`.mkb`）
+* **【出来る事】2 段階 AI 部品生成 ＆ Lint 自己修復**: ローカル PDF/テキストからの軽量 RAG により `*_prompt.md` ＋ `*.csv` 部品を自動生成し、Lint エラーを自己修復（ローカル LLM 未起動時はオフラインテンプレート合成へ自動フォールバック）。
+* **【AI 編成】やりたいこと ➔ 実行可能 Excel（`.xlsx`）自動生成**: 自然言語の検査要件から、既存 CSV 部品・`.mkb` 知識ベースを自動マッチングして不足部品を検出し、3D ハイパーリンクボタン・`Wait`/`Result`/引数見出し付きの実行可能 `.xlsx` をワンクリック（または CLI `plan`）で編成します。
 * **暗号化知識ベース ＆ 2 台分離運用**: `<Desktop>\Monaca\AIKnowledge\knowledge_store.mkb` へ AES-256-CBC ＋ HMAC-SHA256 で改ざん防止保存。社内オンライン PC で学習した `.mkb` をオフライン現場 PC へコピーするだけでそのまま稼働します。
 * **右ペイン対話型 AI チャット**: 開いているシーケンスの要約・エラー修正案のワンクリック適用・コマンド＆知識検索を対話的に支援します。
 
@@ -110,13 +113,16 @@ flowchart TD
 | サブコマンド / オプション | 説明 | 実行例 |
 | :--- | :--- | :--- |
 | `check <path>` | 静的構文チェックのみ実行（単体・複数ファイル横断・CI 品質ゲート用） | `SeqAnalyzer.exe check .\Sample\ --require-license` |
-| `export <path>` | 構文チェック ＋ 多言語仕様書 `.Md` 自動生成 | `SeqAnalyzer.exe export .\Main.csv -o .\Doc\ --lang ja+en --split per-file` |
+| `export <path>` | 構文チェック ＋ 多言語仕様書 `.Md`（`--html` で印刷用スタンドアロン HTML 同時出力）自動生成 | `SeqAnalyzer.exe export .\Main.csv -o .\Doc\ --lang ja+en --split per-file --html` |
+| `report <path>` | `.xlsx` / `.csv` 測定データから統計・SVG グラフ（`--chart`）＆ 3 スタイル報告書一式（`--style`, `--lsl`, `--usl`, `--unit`, `-o`）を出力 | `SeqAnalyzer.exe report .\Book.xlsx --style inspection --lsl 9.8 --usl 10.0 -o .\Report\` |
 | `--ext-dir <path>` | 文法プロバイダ（エクステンション DLL）探索ディレクトリを指定 | `--ext-dir "C:\Program Files\MonacaApp"` |
 | `--catalog <path>` | コマンドカタログ定義ファイル（JSON）を明示指定 | `--catalog .\catalog.json` |
 | `--require-license` | エクステンション存在時のライセンス未認証／期限切れを Error（`SEQ-E010`）扱い | `SeqAnalyzer.exe check .\Main.csv --require-license` |
 | `--split <mode>` | 出力分割方式（`none`：統合 1 冊 ／ `per-file`：`INDEX.md` 付分割） | `--split per-file` |
 | `--lang <codes>` | 出力言語指定（`ja`, `en`, `ja+en`, `zh-CN`, `ko`, `de`） | `--lang ja+en` |
 | `--glossary <csv>` | 現場対訳辞書 CSV 指定（オフラインコメント置換） | `--glossary .\glossary.csv` |
+| `md2html <path>` | 作成済み `.Md` ファイルまたはフォルダ配下を一括 HTML 変換（相対 `.Md` リンクの `.html` 自動書換・画像コピー付） | `SeqAnalyzer.exe md2html .\Doc\ -o .\Doc_Html\` |
+| `plan` | 自然言語の「やりたいこと」（`--intent`）から既存シーケンス部品（`--catalog-dir`）を AI 編成し実行可能 `.xlsx`（`-o`）を自動生成 | `SeqAnalyzer.exe plan --intent "ADCMT_7461A で直流電圧を6回測定" --catalog-dir .\Sample\ -o .\Out.xlsx` |
 | `generate` | 機器マニュアル・指示から `*_prompt.md` ＋ `*.csv` をスタンドアローン AI 自動生成（`--device`, `--domain`, `--manual`, `--instruction`, `--endpoint`, `--model`, `--offline-only`, `--external-teacher`, `--api-key`, `--knowledge-store`, `-o`） | `SeqAnalyzer.exe generate --device "Yoko_G200" --domain GPIB --manual ".\IMGS210.pdf" -o .\Out` |
 | `knowledge` | 暗号化知識ベース（`.mkb` / `.xml`）の `import`（マージ）・`export`（`--split` で公開分割出力）・`bootstrap`（`--domain` でサンプル一括構築）・`--knowledge-store` 指定 | `SeqAnalyzer.exe knowledge bootstrap .\Sample\ --domain GPIB` |
 | `--open <path>` | GUI 編集モードで指定ファイル・指定行を直接開く（他アプリ連携用） | `SeqAnalyzer.exe --open .\Main.csv --line 25` |
